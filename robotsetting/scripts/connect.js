@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
  * Connect Robot Screens (teacher side of device pairing, see
- * robotdisplay/scripts/pair.js). The teacher enters (or arrives via QR with)
- * the code a robot screen shows; confirming adds that device to
+ * robotdisplay/scripts/pair.js). The teacher types the code a robot screen
+ * shows; confirming adds that device to
  * /robots/{id}/devices/{uid} for 36 hours and tells the device which robot
  * it now belongs to. The first connection of the day also resets the robot to
  * its defaults (welcome screen, default face, no old lesson or results), so
@@ -45,8 +45,6 @@ function resetRobotIfNewDay(robotId) {
 }
 
 function initConnect(uid) {
-  var codeFromQr = urlParams.get('code');
-  if (codeFromQr) document.getElementById('codeInput').value = codeFromQr;
 
   firebase.database().ref('/adminUids/' + uid).once('value')
     .then(function(snap) { isAdmin = snap.val() === true; })

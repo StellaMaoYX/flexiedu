@@ -3,8 +3,8 @@
  *
  * The robot's face phone and belly tablet open this page instead of signing
  * in with a teacher account. The device signs in anonymously and shows a
- * short-lived code (+ QR). The teacher confirms it on robotsetting/
- * connect.html, which adds this device to /robots/{id}/devices/{uid} for 36
+ * short-lived 6-digit code. The teacher types it on robotsetting/
+ * connect.html on their laptop, which adds this device to /robots/{id}/devices/{uid} for 36
  * hours and writes the robot id back to /pairing/{code}/robot. The device
  * then remembers {robot, role} and opens its screen.
  * ═══════════════════════════════════════════════════════════════════════════ */
@@ -114,11 +114,6 @@ function showCode(code, ref, role) {
   document.getElementById('codeTitle').textContent =
     'Connect this ' + (role === 'face' ? 'face' : 'belly') + ' screen';
   document.getElementById('pairCode').textContent = code.slice(0, 3) + ' ' + code.slice(3);
-
-  var link = new URL('../robotsetting/connect.html?code=' + code, window.location.href).href;
-  var qr = document.getElementById('qr');
-  qr.innerHTML = '';
-  new QRCode(qr, { text: link, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
   show('codeView');
 
   // The teacher's confirmation writes the robot id here.

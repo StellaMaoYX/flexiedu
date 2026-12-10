@@ -26,9 +26,7 @@
       background: #f9fafb; font-size: 1.1rem; font-weight: 600; cursor: pointer;
     }
     .role-btn:hover { border-color: #6366f1; }
-    #qr { display: flex; justify-content: center; margin: 4px 0 16px; }
-    #qr img, #qr canvas { width: 200px; height: 200px; }
-    .code { font-size: 2.6rem; font-weight: 800; letter-spacing: 0.12em; margin: 0 0 8px; }
+    .code { font-size: 3.6rem; font-weight: 800; letter-spacing: 0.12em; margin: 12px 0 8px; }
     .hint { color: #6b7280; font-size: 0.9rem; margin: 0 0 16px; }
     .link-btn { background: none; border: none; color: #6366f1; font-size: 0.9rem; cursor: pointer; }
     .hidden { display: none; }
@@ -62,15 +60,13 @@
     <!-- Waiting for the teacher to confirm -->
     <div id="codeView" class="hidden">
       <h1 id="codeTitle">Connect this screen</h1>
-      <p class="sub">Scan with your phone, or enter the code on the Connect Robot Screens page on your laptop.</p>
-      <div id="qr"></div>
+      <p class="sub">On your laptop, open the Teacher Dashboard, click Connect Robot Screens, and type this code.</p>
       <p class="code" id="pairCode"></p>
       <p class="hint">The code changes every 10 minutes.</p>
       <button class="link-btn" onclick="changeRole()">Not this screen? Change</button>
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="scripts/config.js"></script>
   <script src="../databasejs/scripts/database.js"></script>
   <script src="scripts/pair.js"></script>

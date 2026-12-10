@@ -62,27 +62,33 @@ function Database(config, readyCallback) {
   * Will need to wait for all libraries to be loaded before
   * initializing the database.
   */
+  var FIREBASE_LIBRARIES = [
+    "https://www.gstatic.com/firebasejs/6.3.0/firebase-app.js",
+    "https://www.gstatic.com/firebasejs/6.3.0/firebase-auth.js",
+    "https://www.gstatic.com/firebasejs/6.3.0/firebase-database.js"
+  ];
   Database.nLibrariesLoaded = 0;
   Database.libraryLoadCallback = function(){
     Database.nLibrariesLoaded++;
-    if (Database.nLibrariesLoaded == 4) { // All Firebase scripts loaded
+    if (Database.nLibrariesLoaded == FIREBASE_LIBRARIES.length) { // All Firebase scripts loaded
       Database.initialize();
     }
   }
-  
-  Database.loadJSLibrary = async function(path) {
+
+  // Added scripts run as soon as each one downloads, in whatever order they
+  // arrive. firebase-auth and firebase-database fail for good if they run
+  // before firebase-app, which left robot screens stuck on "Connecting…" on
+  // some networks. async = false makes them run in the order added.
+  Database.loadJSLibrary = function(path) {
       var js = document.createElement("script");
       js.type = "text/javascript";
+      js.async = false;
       js.src = path;
-      js.onreadystatechange = Database.libraryLoadCallback;
       js.onload = Database.libraryLoadCallback;
       document.head.appendChild(js);
   }
 
-  Database.loadJSLibrary(src="https://www.gstatic.com/firebasejs/6.3.0/firebase-app.js");
-  Database.loadJSLibrary(src="https://www.gstatic.com/firebasejs/6.3.0/firebase-auth.js");
-  Database.loadJSLibrary(src="https://www.gstatic.com/firebasejs/6.3.0/firebase-database.js");
-  Database.loadJSLibrary(src="https://www.gstatic.com/firebasejs/5.9.1/firebase-storage.js");
+  FIREBASE_LIBRARIES.forEach(Database.loadJSLibrary);
 
   Database.signInAnonymously = function() {
     if (Database.uid == null && Database.userEmail == null) {

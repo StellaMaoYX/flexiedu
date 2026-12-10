@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLEXI Teacher Guide</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <!--
+    Step-by-step guide for teachers. Screenshot spots are marked with
+    <figure class="shot"> placeholders: replace each one with
+    <figure class="shot-img"><img src="guide-images/NAME.png" alt="..."><figcaption>...</figcaption></figure>
+  -->
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --muted: #4b5563;
+      --soft: #6b7280;
+      --line: #e5e7eb;
+      --bg: #f3f4f8;
+      --card: #ffffff;
+      --blue: #1a56a0;
+      --purple: #6366f1;
+      --purple-soft: #eef2ff;
+      --green: #15803d;
+      --green-soft: #ecfdf5;
+      --amber: #92400e;
+      --amber-soft: #fffbeb;
+      --red: #991b1b;
+      --red-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      max-width: 880px; margin: 0 auto; padding: 16px;
+    }
+    .topbar a {
+      color: var(--blue); font-weight: 600; text-decoration: none; font-size: 0.95rem;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px;
+    }
+    .print-btn {
+      font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--muted);
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; cursor: pointer;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 0 16px 48px; }
+    header.hero { padding: 8px 0 20px; }
+    h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 8px; }
+    .lead { color: var(--muted); font-size: 1.1rem; margin: 0; }
+    section.card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 24px; margin: 0 0 20px;
+    }
+    h2 { font-size: 1.45rem; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+    h2 .num {
+      flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+      background: var(--purple); color: #fff; font-size: 1rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    h3 { font-size: 1.1rem; margin: 22px 0 6px; }
+    .when { color: var(--soft); margin: 0 0 14px; font-size: 0.95rem; }
+    ol.steps { padding-left: 1.4em; margin: 8px 0; }
+    ol.steps > li { margin: 0 0 12px; padding-left: 4px; }
+    .btn-name {
+      display: inline-block; font-weight: 700; color: var(--ink);
+      background: var(--purple-soft); border: 1px solid #c7d2fe; border-radius: 6px;
+      padding: 0 7px; font-size: 0.92em;
+    }
+    .screen { font-style: italic; color: var(--muted); }
+    .note, .tip, .warn {
+      border-radius: 10px; padding: 12px 14px; margin: 14px 0; font-size: 0.95rem;
+    }
+    .tip  { background: var(--green-soft); border-left: 4px solid var(--green); }
+    .note { background: var(--purple-soft); border-left: 4px solid var(--purple); }
+    .warn { background: var(--amber-soft); border-left: 4px solid #d97706; }
+    .shot {
+      margin: 12px 0 16px; padding: 18px; border: 2px dashed #c7d2fe; border-radius: 12px;
+      background: #fafaff; color: var(--soft); font-size: 0.9rem; text-align: center;
+    }
+    .shot::before { content: "📷 Screenshot to add: "; font-weight: 700; color: var(--purple); }
+    .shot-img { margin: 12px 0 16px; }
+    .shot-img img { max-width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+    .shot-img figcaption { color: var(--soft); font-size: 0.85rem; margin-top: 4px; }
+    .shot-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 12px 0 16px; }
+    .shot-img.phone { flex: 1 1 220px; max-width: 280px; margin: 0; }
+    nav.toc ol { margin: 6px 0 0; padding-left: 1.4em; columns: 2; column-gap: 32px; }
+    nav.toc li { margin: 0 0 4px; break-inside: avoid; }
+    nav.toc a { color: var(--blue); text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+    .daily { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    .daily div {
+      background: var(--purple-soft); border-radius: 12px; padding: 14px; font-size: 0.95rem;
+    }
+    .daily b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    table.types { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 8px 0; }
+    table.types th, table.types td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.types th { background: #f9fafb; font-size: 0.85rem; color: var(--muted); }
+    table.types td:first-child { white-space: nowrap; font-weight: 600; }
+    details.fix { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; background: #fff; }
+    details.fix summary { cursor: pointer; padding: 12px 14px; font-weight: 600; }
+    details.fix[open] summary { border-bottom: 1px solid var(--line); }
+    details.fix .body { padding: 4px 16px 10px; font-size: 0.95rem; }
+    footer { color: var(--soft); font-size: 0.85rem; text-align: center; margin-top: 28px; }
+    footer a { color: inherit; }
+    a { color: var(--blue); }
+
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      h1 { font-size: 1.8rem; }
+      section.card { padding: 18px 16px; }
+      nav.toc ol { columns: 1; }
+      .daily { grid-template-columns: 1fr; }
+      table.types td:first-child { white-space: normal; }
+    }
+    @media print {
+      body { background: #fff; font-size: 12pt; }
+      .topbar, .shot { display: none; }
+      section.card { border: none; padding: 0; margin-bottom: 18pt; break-inside: avoid-page; }
+      details.fix { border: none; }
+      details.fix .body { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="index.html">&#8592; Home</a>
+    <button class="print-btn" onclick="openAllAndPrint()">🖨 Print this guide</button>
+  </div>
+
+  <main>
+    <header class="hero">
+      <h1>FLEXI Teacher Guide</h1>
+      <p class="lead">Step by step: sign in, connect FLEXI's face and belly, make a lesson, and teach with it.</p>
+    </header>
+
+    <section class="card" id="wifi">
+      <h2>First: get every device online</h2>
+      <p class="when">FLEXI only works when the <b>face screen</b> (phone), the <b>belly screen</b> (tablet) and your laptop are all connected to the internet.</p>
+
+      <h3>Connect to Wi-Fi</h3>
+      <p style="margin:0 0 8px;">Do this on the face phone and on the belly tablet. Use the Wi-Fi network your school allows for devices, for example the guest network.</p>
+
+      <p style="margin:12px 0 4px;"><b>Windows tablet</b> (for example a Surface)</p>
+      <ol class="steps">
+        <li>Tap the <b>Wi-Fi icon</b> at the bottom right of the screen, next to the clock.<br>
+          Or open <b>Start</b> &rarr; <b>Settings</b> &rarr; <b>Network &amp; internet</b> &rarr; <b>Wi-Fi</b>.</li>
+        <li>Turn <b>Wi-Fi</b> on, then tap the network name.</li>
+        <li>Tap <b>Connect</b>. Type the password if it asks for one.</li>
+      </ol>
+
+      <p style="margin:12px 0 4px;"><b>iPhone or iPad</b></p>
+      <ol class="steps">
+        <li>Open <b>Settings</b> &rarr; <b>Wi-Fi</b> and turn it on.</li>
+        <li>Tap the network name and type the password if it asks for one.</li>
+      </ol>
+
+      <p style="margin:12px 0 4px;"><b>Android phone or tablet</b></p>
+      <ol class="steps">
+        <li>Open <b>Settings</b> &rarr; <b>Network &amp; internet</b> (on some phones: <b>Connections</b>) &rarr; <b>Wi-Fi</b>, and turn it on.</li>
+        <li>Tap the network name and type the password if it asks for one.</li>
+      </ol>
+
+      <div class="tip"><b>Guest Wi-Fi with a sign-in page?</b> Some guest networks open a web page where you accept the terms first. Accept it on each device. If you skip it, the device looks connected but can't reach the internet.</div>
+      <div class="tip"><b>Check it worked:</b> on each device, open the browser and visit any website. If websites open, the device is online.</div>
+
+      <div class="warn" style="margin-bottom:0;"><b>Still not working?</b> If every device is on Wi-Fi, you signed in with your <b>school email</b>, and FLEXI still won't work (for example, a screen stays on "Connecting…"), please contact your <b>district IT team</b>. The school network may be blocking a website FLEXI needs. You can show them the <a href="netcheck.html">network check page</a>, which lists exactly what FLEXI needs.</div>
+    </section>
+
+    <section class="card">
+      <h2>Every class day, in 3 steps</h2>
+      <div class="daily">
+        <div><b>1. Sign in</b>On your laptop, open FLEXI and sign in with your district email. <a href="#signin">How &rarr;</a></div>
+        <div><b>2. Connect the screens</b>The phone (face) and tablet (belly) each show a code. Type the codes on your laptop. <a href="#connect">How &rarr;</a></div>
+        <div><b>3. Start a lesson</b>Open your class and press <span class="btn-name">Start Lesson</span>. <a href="#teach">How &rarr;</a></div>
+      </div>
+      <p class="note" style="margin-bottom:0;">Once connected, the screens stay connected for <b>36 hours</b>. On most days you only connect them once in the morning.</p>
+    </section>
+
+    <section class="card">
+      <nav class="toc" aria-label="Contents">
+        <b>Contents</b>
+        <p style="margin:6px 0 0;"><a href="#wifi">First: get every device online</a></p>
+        <ol>
+          <li><a href="#before">Before you start</a></li>
+          <li><a href="#signin">Sign in on your laptop</a></li>
+          <li><a href="#connect">Connect FLEXI's face and belly</a></li>
+          <li><a href="#lesson">Make a lesson</a></li>
+          <li><a href="#teach">Teach with FLEXI</a></li>
+          <li><a href="#story">Story read-aloud with partner talk</a></li>
+          <li><a href="#tools">Robot Tools: face editor and quick push</a></li>
+          <li><a href="#help">If something doesn't work</a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- 1 -->
+    <section class="card" id="before">
+      <h2><span class="num">1</span>Before you start</h2>
+      <p class="when">Once, when you first get FLEXI.</p>
+      <ol class="steps">
+        <li><b>Know your robot number.</b> The FLEXI team links your district email to one robot (for example, Robot 5). You'll see the number after you sign in.</li>
+        <li><b>Charge the phone and the tablet.</b> The phone is FLEXI's <b>face</b>. The tablet is FLEXI's <b>belly</b>, where students touch and answer.</li>
+        <li><b>Connect all three devices to Wi-Fi:</b> your laptop, the face phone and the belly tablet. See <a href="#wifi">First: get every device online</a>.</li>
+      </ol>
+      <figure class="shot">FLEXI with the face phone and belly tablet in place, labelled "Face" and "Belly".</figure>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="signin">
+      <h2><span class="num">2</span>Sign in on your laptop</h2>
+      <p class="when">Each time you use FLEXI. Your laptop usually remembers you.</p>
+      <ol class="steps">
+        <li>Open the FLEXI home page in <b>Microsoft Edge</b> or <b>Chrome</b>.</li>
+        <li>Click <span class="btn-name">Sign in with Microsoft</span> and choose your <b>district email</b>.</li>
+        <li>Check the <span class="screen">Your Robot</span> box at the top. It should show your robot, for example <b>🤖 Robot 5</b>.</li>
+        <li>Click <span class="btn-name">Open Teacher Dashboard</span>. This is where you connect screens, make lessons and run them.</li>
+      </ol>
+      <figure class="shot">Home page after signing in: the "Your Robot: Robot N" box and the Open Teacher Dashboard button.</figure>
+      <div class="warn"><b>Buttons are gray?</b> Read the message in the <span class="screen">Your Robot</span> box and see <a href="#help-gray">Buttons stay gray</a>.</div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="connect">
+      <h2><span class="num">3</span>Connect FLEXI's face and belly</h2>
+      <p class="when">The first time, then again when a screen shows a code (after 36 hours).</p>
+      <p>The phone and tablet don't sign in with your email. Each one shows a 6-digit code, and you type that code on your laptop.</p>
+
+      <h3>On the face phone</h3>
+      <ol class="steps">
+        <li>Open the <b>FLEXI</b> app on the home screen. If there is no app, open the FLEXI home page and tap <span class="btn-name">Connect it with a code instead of signing in</span>.</li>
+        <li>The phone asks <span class="screen">Which screen is this?</span> Tap <span class="btn-name">🙂 Face</span>. The phone remembers this.</li>
+        <li>The phone now shows a <b>6-digit code</b>. Leave it on this screen.</li>
+      </ol>
+      <div class="shot-row">
+        <figure class="shot-img phone"><img src="guide-images/pair-choose-screen.png" alt="The pairing page asks 'Which screen is this?' with Face and Belly buttons"><figcaption>Step 2: tap Face (or Belly on the tablet).</figcaption></figure>
+        <figure class="shot-img phone"><img src="guide-images/pair-code.png" alt="The pairing page shows 'Connect this face screen' with a 6-digit code"><figcaption>Step 3: the screen shows its code. Yours will be a different number.</figcaption></figure>
+      </div>
+
+      <h3>On the belly tablet</h3>
+      <ol class="steps">
+        <li>Do the same as on the phone, but tap <span class="btn-name">📱 Belly</span>.</li>
+        <li>The tablet now shows its own 6-digit code.</li>
+      </ol>
+
+      <h3>On your laptop</h3>
+      <ol class="steps">
+        <li>In the Teacher Dashboard, click <span class="btn-name">📱 Connect Robot Screens</span> at the top.</li>
+        <li>Type the <b>phone's</b> code and click <span class="btn-name">Connect</span>. You'll see <span class="screen">Face screen connected</span>, and the phone switches to FLEXI's face.</li>
+        <li>Type the <b>tablet's</b> code and click <span class="btn-name">Connect</span>. The tablet switches to the welcome screen.</li>
+        <li>Under <span class="screen">Connected screens</span> you should see both a <b>Face screen</b> and a <b>Belly screen</b>.</li>
+      </ol>
+      <figure class="shot">Connect Robot Screens page with a code typed in, and the "Connected screens" list showing Face and Belly.</figure>
+      <div class="tip"><b>Codes are typed on your laptop only.</b> The code changes every 10 minutes, so type the number the screen shows right now.</div>
+      <div class="note">The first screen you connect each day gives FLEXI a fresh start: the welcome screen, its usual face, and no old lesson.</div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="lesson">
+      <h2><span class="num">4</span>Make a lesson</h2>
+      <p class="when">Before class. A lesson is called a <b>Class</b> in FLEXI. It is a list of tasks students do one after another.</p>
+      <ol class="steps">
+        <li>In the Teacher Dashboard (<span class="screen">My Materials</span>), click <span class="btn-name">+ New</span> &rarr; <span class="btn-name">🏫 New Class</span> and give it a name.</li>
+        <li>On the class page, click <span class="btn-name">+ Add Task</span> and choose a task type (see the table below).</li>
+        <li>Fill in the task: a title, the <b>instruction</b> students see, and the content. Use <span class="btn-name">📤 Upload</span> to add pictures.</li>
+        <li>Optional: type a <b>Success Phrase</b>. FLEXI says it when a student gets the task right.</li>
+        <li>Add more tasks the same way. Click a task in the left list to edit it again.</li>
+        <li>Click <span class="btn-name">💾 Save Class</span>. Your classes are saved to your account, so you can open them on any computer.</li>
+      </ol>
+      <figure class="shot">Class page: task list on the left, task editor in the middle, Save Class button.</figure>
+
+      <table class="types">
+        <thead><tr><th>Task type</th><th>What students do on the belly</th></tr></thead>
+        <tbody>
+          <tr><td>🧩 Ordering</td><td>Drag words, sentences, pictures or letters into the right order.</td></tr>
+          <tr><td>🗂️ Sorting</td><td>Drag words or pictures into the right category.</td></tr>
+          <tr><td>✅ Multiple Choice</td><td>Pick one or more answers. Pictures are optional.</td></tr>
+          <tr><td>👋 Introduction</td><td>Read a message; FLEXI reads it aloud. Students tap Next.</td></tr>
+          <tr><td>💭 Reflection</td><td>A question to think and talk about. Students tap Done.</td></tr>
+          <tr><td>🏞️ Design a Scene</td><td>Drag pictures onto a background and draw with a finger. No right answer.</td></tr>
+          <tr><td>🎨 Design FLEXI's Face</td><td>Choose FLEXI's colours, eyes and mouth. The face changes live.</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.95rem;color:var(--muted);">You can make pictures bigger for young readers with <span class="screen">Picture size on the robot</span> (Normal, Large, Extra large).</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="teach">
+      <h2><span class="num">5</span>Teach with FLEXI</h2>
+      <p class="when">During class. Make sure the face and belly are connected first (step 3).</p>
+      <ol class="steps">
+        <li>In <span class="screen">My Materials</span>, open your class.</li>
+        <li>Click <span class="btn-name">▶ Start Lesson</span>. Every task goes to the belly, and students work through them on their own.</li>
+        <li>Watch the right side of the page:
+          <ul>
+            <li><span class="screen">How the selected task looks on the student screen</span> shows what students see.</li>
+            <li><span class="screen">Student Result</span> shows each answer as it comes in. FLEXI's face reacts by itself: happy when the answer is right, "let's try again" when it is wrong.</li>
+          </ul>
+        </li>
+        <li>If students need help, use <span class="screen">Teacher Controls</span>: <span class="btn-name">♻ Reset Student Screen</span>, <span class="btn-name">⏭ Skip to Next Task</span> or <span class="btn-name">🔁 Repeat Instructions</span>.</li>
+        <li>When you're done, click <span class="btn-name">⏹ End Lesson</span>.</li>
+      </ol>
+      <figure class="shot">Class page during a lesson: Start Lesson, Student Result and Teacher Controls.</figure>
+      <div class="tip"><b>Just trying one task?</b> Select it and click <span class="btn-name">▶ Push Only This Task</span>. Only that task shows on the belly.</div>
+      <div class="note"><b>FLEXI's voice:</b> Under <span class="screen">🗣 Robot Voice</span> you can choose the voice and speed. On Windows tablets with Edge, the most natural voice is <b>Clara</b>. The robot screens need to be online for it.</div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="story">
+      <h2><span class="num">6</span>Story read-aloud with partner talk</h2>
+      <p class="when">An example lesson: FLEXI reads part of a story, then students make predictions with a partner.</p>
+      <ol class="steps">
+        <li>Make a new class, for example <i>"Story: The Problem"</i>.</li>
+        <li>Add an <b>👋 Introduction</b> task. Paste the first part of the story as the instruction and add a picture from the book. FLEXI reads it aloud.</li>
+        <li>Add a <b>💭 Reflection</b> task with a question, for example:<br>
+          <i>"What do you think will happen next? Turn to your partner and share your prediction."</i></li>
+        <li>Repeat for each part of the story: <b>Introduction</b> (read) &rarr; <b>Reflection</b> (talk).</li>
+        <li>End with a <b>Multiple Choice</b> or <b>Ordering</b> task, for example putting the story events in order.</li>
+        <li>Click <span class="btn-name">💾 Save Class</span>, then <span class="btn-name">▶ Start Lesson</span> in class.</li>
+      </ol>
+      <div class="tip"><b>Tip:</b> Short parts work best, about 2 to 4 sentences each, so students can listen and read along.</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="tools">
+      <h2><span class="num">7</span>Robot Tools: face editor and quick push</h2>
+      <p class="when">Optional. Click <span class="btn-name">🛠 Tools</span> at the top of the Teacher Dashboard.</p>
+      <ol class="steps">
+        <li><b>Let students edit FLEXI's face:</b> click <span class="btn-name">🎨 Set Belly to Face Editor</span>. The belly shows the face editor, and the face phone changes live.</li>
+        <li><b>Go back to lessons:</b> click <span class="btn-name">📋 Set Belly to Activity</span>.</li>
+        <li><b>Push one task quickly:</b> under <span class="screen">Push a Task to Belly</span>, choose a class and a task, then click <span class="btn-name">🚀 Push to Belly</span>.</li>
+      </ol>
+      <figure class="shot">Robot Tools page: Belly Mode buttons and Push a Task to Belly.</figure>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="help">
+      <h2><span class="num">8</span>If something doesn't work</h2>
+      <p class="when">Click a problem to see what to do.</p>
+
+      <details class="fix" id="help-gray">
+        <summary>The Teacher Dashboard buttons stay gray after I sign in</summary>
+        <div class="body">
+          <p>Look at the <span class="screen">Your Robot</span> box on the home page:</p>
+          <ul>
+            <li><b>"No robot assigned to …"</b>: the email shown there is not linked to a robot yet. Check that you signed in with your <b>district</b> email, not a personal one. If it is your district email, send a screenshot of this box to the FLEXI team.</li>
+            <li><b>"Couldn't check your account"</b>: refresh the page. If it keeps happening, send a screenshot to the FLEXI team.</li>
+          </ul>
+          <p>After the FLEXI team fixes it, click <b>Sign out</b>, then sign in again.</p>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary>The phone or tablet stays on "Connecting…"</summary>
+        <div class="body">
+          <ol>
+            <li>Check that the device is on the school Wi-Fi and can open other websites.</li>
+            <li>Close the page or app and open it again.</li>
+            <li>Still stuck? On that device, open <a href="netcheck.html">the network check page</a>. Your school network may be blocking something FLEXI needs: show the results to your <b>district IT team</b>, and send a screenshot to the FLEXI team too.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary>The code doesn't work</summary>
+        <div class="body">
+          <ul>
+            <li><b>"That code was not found"</b> or <b>"has expired"</b>: the code changes every 10 minutes. Type the code the screen shows now.</li>
+            <li><b>"That code has already been used"</b>: the screen is probably connected already. Look at the screen, or at the list under <span class="screen">Connected screens</span>.</li>
+            <li><b>"You do not have permission"</b>: make sure your robot is shown at the top of the page, then send a screenshot to the FLEXI team.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary>The face doesn't react when students answer</summary>
+        <div class="body">
+          <ol>
+            <li>On the Connect Robot Screens page, check that both a <b>Face screen</b> and a <b>Belly screen</b> are listed.</li>
+            <li>If the face is missing, connect it again with its code (step 3).</li>
+            <li>If you started the face by signing in on the phone instead of using a code, use the <b>same email</b> on the phone and the tablet. Connecting with a code avoids this.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary>A screen suddenly shows a code again</summary>
+        <div class="body">
+          <p>This is normal. Screens stay connected for 36 hours, or until someone clicks <b>Disconnect</b>. Connect it again with the new code (step 3).</p>
+        </div>
+      </details>
+
+      <details class="fix">
+        <summary>FLEXI doesn't talk</summary>
+        <div class="body">
+          <ul>
+            <li>If the belly shows <b>"Tap to start"</b>, tap the screen once. The browser needs a touch before it is allowed to play sound.</li>
+            <li>Check the tablet's volume.</li>
+            <li>Under <span class="screen">🗣 Robot Voice</span> on the class page, try another voice.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="note" style="margin-bottom:0;"><b>Still stuck?</b> Fill in the FLEXI help form and add a <b>screenshot</b> of the screen. Screenshots help us find the problem much faster.</div>
+    </section>
+
+    <footer>&copy; FLEXI Educational Platform &middot; <a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy</a></footer>
+  </main>
+
+  <script>
+    // Open every troubleshooting answer so the printout shows them all.
+    function openAllAndPrint() {
+      document.querySelectorAll('details.fix').forEach(function(d) { d.open = true; });
+      window.print();
+    }
+  </script>
+</body>
+</html>
