@@ -136,7 +136,9 @@ function onSignedIn(user) {
 }
 
 function setLaunchButtonsEnabled(enabled) {
-  ['btnRobotDisplay', 'btnTeacherDash'].forEach(function(id) {
+  // The Robot Display button opens the pairing page, which needs no
+  // sign-in, so it is never grayed out.
+  ['btnTeacherDash'].forEach(function(id) {
     var el = document.getElementById(id);
     if (!el) return;
     if (enabled) {
@@ -173,9 +175,7 @@ function followNextPage() {
 
 function setButtonUrls(isAdmin, robotId) {
   var params = isAdmin ? '?role=admin' : '?robotId=' + robotId;
-  var btnDisplay = document.getElementById('btnRobotDisplay');
   var btnTeacher = document.getElementById('btnTeacherDash');
-  if (btnDisplay) btnDisplay.href = 'robotdisplay/index.html' + params;
   if (btnTeacher) btnTeacher.href = 'robotsetting/index.html' + params;
 }
 
