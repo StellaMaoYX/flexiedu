@@ -77,10 +77,8 @@ function loadRobotPicker() {
 
 function selectRobot(robotId) {
   currentRobot = robotId;
-  firebase.database().ref('/robots/' + robotId + '/name').once('value').then(function(snap) {
-    document.getElementById('robotLabel').textContent =
-      'Connecting screens to: ' + (snap.val() || ('Robot ' + robotId));
-  });
+  // Same as the home page shows: the robot's number, not its name.
+  document.getElementById('robotLabel').textContent = 'Connecting screens to: Robot ' + robotId;
   watchDevices();
 }
 

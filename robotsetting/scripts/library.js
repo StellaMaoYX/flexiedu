@@ -89,7 +89,8 @@ function loadRobots() {
   if (!isAdmin) {
     firebase.database().ref('/robots/' + currentRobot).once('value').then(function(snapshot) {
       var robot = snapshot.val();
-      var robotName = (robot && robot.name) ? robot.name : ('Robot ' + currentRobot);
+      // Same as the home page shows: the robot's number, not its name.
+      var robotName = '🤖 Robot ' + currentRobot;
       var bar = document.querySelector('.selector-bar');
       if (bar) {
         bar.innerHTML = '<span style="font-size:1rem;font-weight:600;color:#374151;">Your Robot:</span>'
